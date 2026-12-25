@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>夜来幽梦 动态海报</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#d6cdc6}
+main{position:relative;height:100%;max-width:calc(100vh * .62);margin:auto;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;opacity:0;transition:opacity 1.2s}
+@media (prefers-reduced-motion:reduce){canvas{transition:none}}
+</style>
+</head>
+<body>
+<main><canvas id="c" role="img" aria-label="一个圆，既是太极，也是相拥的两个人：墨色的人抱着留白的鬼"></canvas></main>
+<script src="film.js"></script>
+<script src="tai.js"></script>
+</body>
+</html>
