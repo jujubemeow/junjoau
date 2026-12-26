@@ -63,34 +63,8 @@ python3 langtu/youxi/build.py
 
 ## 婚帖
 
-Eric 和 Jojo 的请柬。Eric 是川军，Jojo 是小啾，两个人都是动物的样子：灰狼打领结，白兔戴花环和头纱。字是英文的，白纸，线条像手刺的纹身。
+Eric 和 Jojo 的请柬。Eric 是川军，Jojo 是小啾，两个人都是动物的样子：灰狼打领结，白兔戴花环和头纱。点一下名字里的星星，蜡烛就着了，画一针一针刺出来。
 
 ![婚帖的两页：左边是首页，右边是请柬和信封](huntie/preview.jpg)
 
-打开的时候纸是暗的。点一下 Eric 名字里的星星，火星落下去，点着 Jojo 名字里的蜡烛，画就一针一针刺出来。往下滑是第二页，请柬从信封里抽出来。
-
-首页天上是狼座和天兔座，地上是狼尾草和兔尾草，狼那边长狼尾草，兔子那边长兔尾草。
-
-不想点链接的话，有一张拼好的[长图](huntie/changtu.jpg)，可以直接发。
-
-<details>
-<summary>两个彩蛋（剧透，点开看）</summary>
-
-- **火漆章**：等章盖好了，点一下。狼从左边走，兔子从右边跳，在戒指两边碰面，脚印会留在纸上。
-- **婚礼那天**：2027 年 6 月 12 日零点以后再打开，狼座和天兔座最亮的两颗星会连上，以后一直连着。烛光也是一天比一天照得远，到那天整张纸全亮。
-
-</details>
-
-<details>
-<summary>想改婚帖的话</summary>
-
-| 文件 | 管什么 |
-| --- | --- |
-| `huntie/index.html` | 页面、排版和动画，直接改就行 |
-| `huntie/img/` | 所有的画，请柬上的字也是图 |
-
-日期在 `index.html` 里搜 `const DAY`。请柬上写的日期和地点是图片 `img/w2.webp` 和 `img/w3.webp`，要改得重新画。
-
-小字用的字体是 [Life Savers](https://fonts.google.com/specimen/Life+Savers)。
-
-</details>
+画了什么、藏了什么，看[说明](huntie/README.md)。不想点链接的话，有一张拼好的[长图](huntie/changtu.jpg)，可以直接发。
