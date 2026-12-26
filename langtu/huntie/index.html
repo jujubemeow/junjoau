@@ -165,14 +165,17 @@ $('#go').onclick=()=>{wake();if(!lit){sing(calm?1.05:0);kindle()}else if(playing
 const named=()=>$('#go').setAttribute('aria-label','Play the music again, or quiet it');
 
 // page two is pricked out from the thread downwards the first time it comes into view
-let read=false;function open2(){if(read||!lit)return;read=true;const c=$('#card');if(calm){c.classList.add('done');body.classList.add('read','sealed');before();return}
-  const b=box(c),j=prepare('#card',.0095,[b.x+b.w/2,b.y],0,2.5),t0=performance.now();document.querySelectorAll('.w').forEach((p,i)=>p.style.transitionDelay=(750+i*260)+'ms');body.classList.add('read');setTimeout(()=>{body.classList.add('sealed');before()},Math.max(j.end,2900)+350);
+let read=false;function open2(){if(read||!lit)return;read=true;const c=$('#card');if(calm){c.classList.add('done');body.classList.add('read','sealed');return}
+  const b=box(c),j=prepare('#card',.0095,[b.x+b.w/2,b.y],0,2.5),t0=performance.now();document.querySelectorAll('.w').forEach((p,i)=>p.style.transitionDelay=(750+i*260)+'ms');body.classList.add('read');setTimeout(()=>body.classList.add('sealed'),Math.max(j.end,2900)+350);
   (function go(now){prick(j,now-t0);if(now-t0<j.end+80)requestAnimationFrame(go);else finish(j)})(t0)}
-// press the seal and they set out from it, he up the left and she up the right, and meet at the rings. The prints stay.
-let walked=false;function tread(n,fresh){const[x,y,r,k,f]=STEPS[n],i=new Image;i.src='img/'+'wr'[k]+'p'+(n%2+1)+'.webp';i.alt='';i.className=fresh?'p new':'p';i.style.cssText=`left:${x}%;top:${y}%;width:${PAW[k]}%;transform:rotate(${r}deg)${f?' scaleX(-1)':''}`;$('#press').before(i)}
-function walk(fresh){if(walked)return;walked=true;if(!fresh||calm){STEPS.forEach((_,n)=>tread(n));return}STEPS.forEach((s,n)=>setTimeout(()=>tread(n,true),260+s[5]));try{localStorage.setItem('ej-paws-2','1')}catch{}}
-$('#press').onclick=()=>{if(!calm)$('#seal').animate([{transform:'none'},{transform:'scale(.93)'},{transform:'none'}],{duration:280,easing:'steps(6)'});walk(true)};
-const before=()=>{try{if(localStorage.getItem('ej-paws-2')==='1')walk(false)}catch{}};
+// press the seal and they set out from it, he up the left and she up the right, and meet at the rings.
+// Always step by step: nothing is remembered, and the four prints are loaded before anyone sets off. Press again and they walk again.
+const INKED=['wp1','wp2','rp1','rp2'].map(n=>{const i=new Image;i.src='img/'+n+'.webp';return i}),ready=Promise.all(INKED.map(i=>i.decode().catch(()=>{})));
+let walking=false;
+function tread(n){const[x,y,r,k,f]=STEPS[n],i=INKED[k*2+n%2].cloneNode();i.decoding='sync';i.alt='';i.className='p new';i.style.cssText=`left:${x}%;top:${y}%;width:${PAW[k]}%;transform:rotate(${r}deg)${f?' scaleX(-1)':''}`;$('#press').before(i)}
+async function walk(){if(walking)return;walking=true;document.querySelectorAll('.p').forEach(e=>e.remove());await ready;if(calm){STEPS.forEach((_,n)=>tread(n));walking=false;return}
+  STEPS.forEach((s,n)=>setTimeout(()=>tread(n),260+s[5]));setTimeout(()=>{walking=false},STEPS[STEPS.length-1][5]+700)}
+$('#press').onclick=()=>{if(!calm)$('#seal').animate([{transform:'none'},{transform:'scale(.93)'},{transform:'none'}],{duration:280,easing:'steps(6)'});walk()};
 
 new IntersectionObserver(e=>{if(e[0].isIntersecting)open2()},{threshold:.22}).observe($('#two'));
 
