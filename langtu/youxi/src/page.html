@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>狼兔和胡萝卜</title>
+<meta name="claude:search" content="像素风网页小游戏，主角是长着狼耳狼尾的川军和长着兔耳兔尾的小啾，两个人都能变成纯动物的灰狼和白兔。里面有三个玩法：雪地追追是横版跑酷；接胡萝卜是在菜园里左右移动接东西；翻翻牌是记忆配对，可以和小啾玩、和川军玩、三个人玩，也能两个人用一台手机玩。还有衣橱换装（婚纱礼服、嫁衣、洋裙等成对的情侣款）、出题搭配、拍合照和小发现图鉴。画面是雪夜木屋、客厅和菜园，风格软萌。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- LangtuPixel is a renamed subset of Fusion Pixel 12px. Copyright (c) 2022, TakWolf (https://takwolf.com), SIL Open Font License 1.1, https://openfontlicense.org -->
+<style>
+@font-face{font-family:LangtuPixel;src:url(data:font/woff2;base64,__FONT__) format("woff2")}
+:root{color-scheme:light;--p:2px;--u:2px;--f:18px;--ink:#4a3558;--paper:#fff6ea;--or:#ffb066;--or1:#e8823f;--sky:#bfe3f5}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#b3a3e2;color:var(--ink)}
+body{font:var(--f)/1.5 LangtuPixel,"PingFang SC","Microsoft YaHei",monospace;-webkit-font-smoothing:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{display:block;image-rendering:pixelated}#cv{position:fixed;left:0;top:0;touch-action:none;cursor:pointer}
+.px{height:auto;max-width:none}
+button{font:inherit;color:inherit;border:0;margin:0;cursor:pointer;min-height:44px;padding:6px 14px;background:var(--paper);box-shadow:0 calc(-1*var(--p)) 0 var(--ink),0 calc(2*var(--p)) 0 var(--ink),calc(-1*var(--p)) 0 0 var(--ink),var(--p) 0 0 var(--ink),inset 0 calc(-2*var(--p)) 0 #ecd2b4}
+button:active{transform:translateY(var(--p));box-shadow:0 calc(-1*var(--p)) 0 var(--ink),0 var(--p) 0 var(--ink),calc(-1*var(--p)) 0 0 var(--ink),var(--p) 0 0 var(--ink)}
+button:focus-visible{outline:3px solid #ff6f7d;outline-offset:5px}
+.go{background:var(--or);box-shadow:0 calc(-1*var(--p)) 0 var(--ink),0 calc(2*var(--p)) 0 var(--ink),calc(-1*var(--p)) 0 0 var(--ink),var(--p) 0 0 var(--ink),inset 0 calc(-2*var(--p)) 0 var(--or1)}
+h1,h2,p,ul{margin:0;padding:0}h1,h2,b{font-weight:400}
+#top{position:fixed;left:16px;right:16px;top:clamp(14px,4vh,44px);text-align:center;pointer-events:none}
+h1{font-size:calc(var(--f)*2);line-height:1.1;color:#fff;--s:calc(var(--f)/12);text-shadow:var(--s) 0 var(--ink),calc(-1*var(--s)) 0 var(--ink),0 var(--s) var(--ink),0 calc(-1*var(--s)) var(--ink),calc(2*var(--s)) 0 var(--ink),calc(-2*var(--s)) 0 var(--ink),0 calc(2*var(--s)) var(--ink),0 calc(-2*var(--s)) var(--ink),calc(2*var(--s)) calc(2*var(--s)) var(--ink),calc(-2*var(--s)) calc(2*var(--s)) var(--ink),0 calc(4*var(--s)) var(--or1),calc(2*var(--s)) calc(4*var(--s)) var(--or1),calc(-2*var(--s)) calc(4*var(--s)) var(--or1)}
+@media(min-width:560px) and (min-height:560px){h1{font-size:calc(var(--f)*3)}}
+#top p{display:inline-block;margin-top:14px;padding:2px 12px;background:rgba(74,53,88,.62);color:#fff}
+#menu{position:fixed;left:0;right:0;bottom:0;padding:12px 16px max(16px,env(safe-area-inset-bottom));display:grid;gap:14px;justify-items:center}
+#menu>div{display:flex;gap:14px;width:min(100%,980px);justify-content:center}
+#menu .go{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 12px;text-align:left;line-height:1.25}
+.go>span:last-child{min-width:0}.go>span:last-child,.two span{word-break:keep-all;overflow-wrap:anywhere}.go small{display:block;font-size:var(--f);opacity:.82}.ic{flex:none;display:grid;place-items:center}
+@media(max-width:560px),(min-width:561px) and (max-width:720px) and (min-height:700px){#menu>div{gap:10px}#menu .go{flex-direction:column;gap:6px;text-align:center;padding:10px 4px;justify-content:flex-start}#menu .ic .px{max-width:min(96px,25vw);max-height:58px;object-fit:contain}.go>span:last-child{white-space:normal}#menu .t{gap:9px;flex-wrap:wrap}#menu .t button{padding:6px 4px;flex:1 1 auto;white-space:nowrap}.ic{min-height:58px}[data-g=c] #toast{bottom:86px}#toast:not(.on){transform:translate(-50%,170px)}}
+@media(min-width:800px) and (min-aspect-ratio:6/5){.room #top{right:auto;left:28px;text-align:left}.room h1{font-size:calc(var(--f)*2)}}
+@media(max-width:374px){#menu .t button{flex-basis:40%!important}.go>span:last-child{white-space:normal}}
+@media(max-height:480px){#toast{left:auto!important;right:12px;top:74px;bottom:auto!important;transform:translate(calc(100% + 20px),0)!important}#toast.on{transform:none!important}#top p{display:none}#menu{gap:10px}#menu .ic .px{max-width:84px;object-fit:contain}.box{padding:12px 20px;gap:10px}}
+#hud{position:fixed;left:12px;right:12px;top:12px;display:flex;align-items:center;gap:10px;pointer-events:none}
+#hud>*{pointer-events:auto}.chip{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;background:var(--paper);box-shadow:0 calc(-1*var(--p)) 0 var(--ink),0 var(--p) 0 var(--ink),calc(-1*var(--p)) 0 0 var(--ink),var(--p) 0 0 var(--ink);white-space:nowrap}.chip .px{height:26px;width:auto!important}
+#back{margin-left:auto;min-height:40px;white-space:nowrap}#co{color:#fff;text-shadow:0 2px var(--ink),2px 0 var(--ink),-2px 0 var(--ink),0 -2px var(--ink);white-space:nowrap}
+#gap{position:fixed;left:50%;top:68px;width:min(56vw,300px);height:10px;transform:translateX(-50%);background:var(--paper);box-shadow:0 calc(-1*var(--p)) 0 var(--ink),0 var(--p) 0 var(--ink),calc(-1*var(--p)) 0 0 var(--ink),var(--p) 0 0 var(--ink)}
+#gap::before{content:"";position:absolute;inset:2px;left:calc((1 - var(--g,.5))*100%);background:repeating-linear-gradient(90deg,var(--or) 0 6px,#ffd7a8 6px 12px)}
+#gap i{position:absolute;top:50%;transform:translate(-50%,-50%)}#gap .a{left:calc((1 - var(--g,.5))*100%);transition:left .1s linear}#gap .b{left:100%}
+#slow{position:fixed;right:16px;bottom:max(20px,env(safe-area-inset-bottom))}
+body:not([data-s=play]) .play,body:not([data-s=home]) .hm,body:not([data-s=dress]) .dr,body:not([data-s=flip]) .fp{display:none!important}
+button[aria-pressed=true]{background:var(--or)}button:disabled{opacity:.55;cursor:default}
+#dtop{position:fixed;left:12px;top:12px;display:flex;gap:12px}
+#dress{position:fixed;left:0;right:0;bottom:0;height:47vh;height:47dvh;padding:12px 12px max(10px,env(safe-area-inset-bottom));background:#f3dfc8;box-shadow:0 calc(-1*var(--p)) 0 var(--ink),inset 0 var(--p) 0 #fff6ea;display:flex;flex-direction:column;gap:11px}
+.bar{display:flex;gap:10px;flex-wrap:wrap}.bar button{flex:1 1 auto;padding:6px 8px;white-space:nowrap}#tabs button{min-height:40px;padding:2px 6px}
+#dq{padding:4px 12px;background:var(--ink);color:#fff}
+#items{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));grid-auto-rows:max-content;gap:12px 10px;padding:3px 4px 8px}
+#items button{display:grid;justify-items:center;align-content:space-between;gap:4px;padding:8px 2px 7px;line-height:1.15;min-height:92px}#items i{height:56px;display:grid;place-items:center}#items .px{max-height:56px;max-width:76px;object-fit:contain}
+#items.cam{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}#items.cam i{height:76px}#items.cam .px{max-height:76px;max-width:96px}
+@media(min-width:700px) and (min-aspect-ratio:6/5){#dress{left:auto;top:0;bottom:0;height:auto;width:min(48vw,460px);padding:16px;box-shadow:calc(-1*var(--p)) 0 0 var(--ink)}}
+@media(max-height:480px){#dress{gap:9px;padding:10px 12px}#items i{height:44px}#items .px{max-height:44px}#items button{min-height:76px}#items.cam i{height:60px}#items.cam .px{max-height:60px}}
+#fhud{position:fixed;left:12px;right:12px;top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}#fs{display:flex;gap:10px}#fs .chip{padding:0 10px;height:44px}#fs [data-on]{background:var(--or)}#fback{margin-left:auto}#frow{flex-basis:100%;display:flex;gap:10px;justify-content:center;align-items:center}#turn{padding:3px 12px;background:rgba(74,53,88,.72);color:#fff;white-space:nowrap}#tip{white-space:nowrap}
+@media(min-width:640px){#fhud{flex-wrap:nowrap}#frow{flex:1;order:1}#fback{order:2;margin:0}}
+#photo .box{justify-items:center;width:auto}#pimg{display:block;width:min(74vw,420px,calc((100dvh - 250px)*1.014));height:auto;image-rendering:pixelated;box-shadow:0 2px 0 #d9c4ab,0 0 0 2px #e8d5bd;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+#who .two button{gap:4px;align-content:center;padding:12px 8px}#wx{background:#ffe9d0}#wj{background:#dfe6f7}
+@media(max-height:480px){#who .box{width:min(100%,760px);padding:8px 20px;gap:5px}#who .two{gap:12px;margin-bottom:5px}#who .two button{padding:6px 10px}#who #wx,#who #wj{grid-template-columns:96px minmax(0,1fr);align-items:center;text-align:left;justify-items:start}#photo .box{grid-template-columns:auto auto;align-items:center}#pimg{grid-row:1/5;width:calc((100dvh - 70px)*1.014)}}
+.say{position:fixed;left:0;top:0;max-width:min(76vw,340px);padding:4px 12px;background:#fff;box-shadow:0 calc(-1*var(--p)) 0 var(--ink),0 var(--p) 0 var(--ink),calc(-1*var(--p)) 0 0 var(--ink),var(--p) 0 0 var(--ink);opacity:0;pointer-events:none}.say.on{opacity:1}
+.say::after{content:"";position:absolute;left:var(--tx,50%);top:100%;width:calc(3*var(--p));height:calc(2*var(--p));margin-left:calc(-1.5*var(--p));background:#fff;box-shadow:var(--p) 0 0 var(--ink),calc(-1*var(--p)) 0 0 var(--ink),0 var(--p) 0 var(--ink)}
+.say.x{background:#fff}.say.j{background:#e9eefb}.say.j::after{background:#e9eefb}
+#toast{position:fixed;left:50%;bottom:8px;transform:translate(-50%,90px);display:flex;align-items:center;gap:10px;padding:6px 16px;background:var(--ink);color:#fff;white-space:nowrap;pointer-events:none;transition:transform .25s steps(5),visibility 0s .25s;visibility:hidden}#toast.on{visibility:visible;transition:transform .25s steps(5);transform:translate(-50%,0)}#toast .px{height:30px;width:auto!important}
+[data-s=dress] #toast{left:12px!important;right:auto!important;top:68px!important;bottom:auto!important;transform:translate(calc(-100% - 20px),0)!important}[data-s=dress] #toast.on{transform:none!important}
+@media(min-width:640px) and (min-aspect-ratio:6/5) and (min-height:481px){[data-s=flip] #toast{left:12px!important;transform:translate(0,90px)}[data-s=flip] #toast.on{transform:none}}
+.ov{position:fixed;inset:0;display:grid;justify-items:center;align-items:safe center;padding:16px;background:rgba(74,53,88,.5);overflow:auto}
+.box{width:min(100%,560px);padding:20px;background:var(--paper);display:grid;gap:14px;text-align:center;box-shadow:0 calc(-1*var(--p)) 0 var(--ink),0 calc(3*var(--p)) 0 var(--ink),calc(-1*var(--p)) 0 0 var(--ink),var(--p) 0 0 var(--ink)}
+.box h2{font-size:calc(var(--f)*2);line-height:1.15}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.two button{display:grid;gap:8px;justify-items:center;align-content:start;padding:14px 8px}.two i{width:100%;display:grid;place-items:end center}.two b,.two small{display:block;font-size:var(--f)}.two small{opacity:.82}#pick small{margin-top:4px;line-height:1.4}#pick .two button{padding:14px 4px}#px{background:#ffe9d0}#pj{background:#dfe6f7}.box p{text-wrap:balance}
+@media(max-height:600px) and (max-width:480px){.box{padding:12px 16px;gap:10px}}
+@media(max-height:480px){#pick .box{width:min(100%,760px)}#pick .two button{grid-template-columns:110px minmax(0,1fr);align-items:center;align-content:center;text-align:left;padding:10px}}
+#eb{font-size:calc(var(--f)*3);line-height:1;color:#c9551f}#er{justify-self:center;padding:0 12px;background:#ff6f7d;color:#3a1c30}
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+#book .box{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);width:min(100%,880px);grid-template-rows:auto auto minmax(0,1fr) auto;text-align:left}#book header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#grid{list-style:none;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;padding:4px;user-select:text}
+#grid li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;padding:8px;background:#fff}#grid i{height:76px;display:grid;place-items:center;background:var(--sky);overflow:hidden}#grid i .px{max-width:68px;max-height:68px;object-fit:contain}
+#grid small{display:block;font-size:var(--f);line-height:1.35;color:#77617f}#grid .no .px{filter:brightness(0);opacity:.28}#grid .no i{background:#e6dfe8}#grid b{color:var(--ink)}
+footer{font-size:var(--f);color:#77617f}
+</style></head>
+<body data-s="home">
+<canvas id="cv" aria-label="像素画面：川军和小啾，在雪地木屋或者屋里的沙发上"></canvas>
+<div id="says" aria-live="polite"></div>
+<div id="top" class="hm"><h1>狼兔和胡萝卜</h1><p>点一点他们，会变身</p></div>
+<nav id="menu" class="hm">
+  <div><button id="g1" class="go"><span class="ic" data-i="chase"></span><span>雪地追追<small id="s1"></small></span></button><button id="g2" class="go"><span class="ic" data-i="rain"></span><span>接胡萝卜<small id="s2"></small></span></button><button id="g3" class="go"><span class="ic" data-i="cards"></span><span>翻翻牌<small id="s3"></small></span></button></div>
+  <div class="t"><button id="rm"></button><button id="ft">衣橱</button><button id="bk">小发现 <span id="bn"></span></button><button id="mu"></button></div>
+</nav>
+<div id="hud" class="play"><span class="chip"><span data-i="carrot"></span><span id="n">0</span></span><span class="chip" id="m"></span><span id="co"></span><button id="back">回家</button></div>
+<div id="gap" class="play" aria-hidden="true"><i class="a" id="ga"></i><i class="b" id="gb"></i></div>
+<button id="slow" class="play" hidden>等等他</button>
+<div id="dtop" class="dr"><button id="dback">回家</button><button id="dc">拍照</button></div>
+<section id="dress" class="dr" aria-label="衣橱"><div class="bar"><button id="dx">小啾</button><button id="dj">川军</button><button id="dp">情侣款</button><button id="dr">随便搭</button><button id="da" class="go">出个题</button></div><p id="dq" hidden></p><div class="bar" id="tabs"></div><div id="items"></div></section>
+<div id="fhud" class="fp"><span id="fs"></span><button id="fback">回家</button><div id="frow"><span id="turn" role="status"></span><button id="tip"></button></div></div>
+<div id="toast" role="status"></div>
+<div id="pick" class="ov" hidden><div class="box" role="dialog" aria-labelledby="ph"><h2 id="ph"></h2><div class="two"><button id="px"></button><button id="pj"></button></div><div class="row"><button id="pc">先不玩</button></div></div></div>
+<div id="who" class="ov" hidden><div class="box" role="dialog" aria-labelledby="wh"><h2 id="wh">翻翻牌</h2><p>翻两张，一样的归你，还能接着翻。狼和兔子是一对，算两对。</p><div class="two"><button id="wx"><i></i><span>和小啾玩<small>爱瞎猜，还偷看</small></span></button><button id="wj"><i></i><span>和川军玩<small>记性好，会让人</small></span></button><button id="wb"><span>三个人玩<small>你、小啾、川军</small></span></button><button id="w2"><span>两个人玩<small>一台手机，轮着翻</small></span></button></div><div class="row"><button id="wc">先不玩</button></div></div></div>
+<div id="photo" class="ov" hidden><div class="box" role="dialog" aria-labelledby="pht"><h2 id="pht"></h2><img id="pimg" alt="川军和小啾的合照"><p id="phs"></p><div class="row"><button id="pgo" class="go">去屋里看看</button><button id="pok">好了</button></div></div></div>
+<div id="end" class="ov" hidden><div class="box" role="dialog" aria-labelledby="eh"><h2 id="eh"></h2><p id="eb"></p><p id="er">新纪录</p><p id="es"></p><p id="el"></p><div class="row"><button id="again" class="go">再来一次</button><button id="swap"></button><button id="home">回家</button></div></div></div>
+<div id="book" class="ov" hidden><div class="box" role="dialog" aria-labelledby="bh"><header><h2 id="bh">小发现</h2><button id="bx">合上</button></header><p id="bt"></p><ul id="grid"></ul><footer>字体：Fusion Pixel 裁剪版，SIL OFL 1.1 许可</footer></div></div>
+<script>
+__JS__
+</script>
+</body></html>
