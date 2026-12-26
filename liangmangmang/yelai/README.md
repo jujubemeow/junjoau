@@ -1,6 +1,6 @@
 # 夜来幽梦 · 海报说明
 
-[打开海报](https://irenema1512.github.io/junjoau/liangmangmang/yelai/) ｜ [回到两茫茫](../README.md)
+[打开海报](https://jujubemeow.github.io/junjoau/liangmangmang/yelai/) ｜ [回到两茫茫](../README.md)
 
 ## 总的想法
 

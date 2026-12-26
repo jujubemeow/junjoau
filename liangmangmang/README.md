@@ -22,7 +22,7 @@
 | 怎么见面 | 小啾进川军的梦 | 川军进小啾的梦 |
 | 难处 | 小啾发现自己在害他，川军发现了也不肯停 | 小啾怀了鬼胎，川军拿自己的魂和记忆养他们 |
 | 写的是 | 留下的人活不下去 | 走了的人不肯走 |
-| 海报 | [打开](https://irenema1512.github.io/junjoau/liangmangmang/yelai/) | [打开](https://irenema1512.github.io/junjoau/liangmangmang/zinanwang/) |
+| 海报 | [打开](https://jujubemeow.github.io/junjoau/liangmangmang/yelai/) | [打开](https://jujubemeow.github.io/junjoau/liangmangmang/zinanwang/) |
 | 字体和意象 | [说明](yelai/README.md) | [说明](zinanwang/README.md) |
 
 ## 两版都有的东西
