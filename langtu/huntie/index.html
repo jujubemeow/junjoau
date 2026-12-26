@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Eric &amp; Jojo 婚帖</title>
-<meta name="claude:search" content="A two-page animated wedding invitation on white fibre paper, drawn in broken hand-poked tattoo line. Two constellations, the wolf and the hare, hang over the names; wolf-tail and hare-tail grass grow round the couple. Touch the star over the i in Eric and a spark falls to light the candle that is the j in Jojo; the light pricks out the names, a small wolf and a rabbit in a veil. A thread hangs down to page two and holds two rings at the head of a card drawn out of its envelope, among flowers. The light reaches further every day until the wedding. Also: e-invite, 婚帖, 电子请柬.">
+<meta name="claude:search" content="A two-page animated wedding invitation on white paper, drawn in broken, hand-poked tattoo line. Touch the star over the i in Eric and a spark lights the candle that is the j in Jojo; the drawing is pricked out while a short guitar and music-box waltz plays. Two constellations, wolf and hare, hang over a small wolf and a veiled rabbit among tall grass. A thread runs down to page two, where a card with two rings and flowers rises from an envelope closed with a paw-print wax seal. Also: e-invite, 婚帖, 电子请柬.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light;--ink:#3a2426;--s:min(.0472vw,.0300svh)}
@@ -135,7 +135,17 @@ function fall(ms){return new Promise(done=>{const d=Math.min(3,devicePixelRatio|
     sg.globalAlpha=1;const g=sg.createRadialGradient(x,y,0,x,y,14);g.addColorStop(0,'rgba(255,206,120,.95)');g.addColorStop(1,'rgba(255,214,138,0)');sg.fillStyle=g;sg.fillRect(x-14,y-14,28,28);sg.fillStyle='#3a2426';sg.beginPath();sg.arc(x,y,1.8,0,7);sg.fill();
     if(u<1)requestAnimationFrame(go);else{sg.clearRect(0,0,w,h);done()}})(t0)})}
 
-// one sound only: the wick catching
+// the music: a short waltz, once through. The first note falls as the wick catches; touch the names again to quiet it.
+const song=new Audio();song.preload='auto';let heard=false,held=false;
+fetch('music.mp3').then(r=>r.ok?r.blob():Promise.reject()).then(b=>{if(!song.src)song.src=URL.createObjectURL(b)}).catch(()=>{if(!song.src)song.src='music.mp3'});
+const playing=()=>!song.paused&&!song.ended;
+function sing(at){heard=true;if(!song.src)song.src='music.mp3';song.volume=1;try{song.currentTime=at}catch{}song.play().catch(()=>{heard=false})}
+function hush(){const t0=performance.now();(function go(now){const u=Math.min(1,(now-t0)/420);song.volume=1-u;if(u<1)requestAnimationFrame(go);else song.pause()})(t0)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){held=playing();if(held)song.pause()}else if(held){held=false;song.play().catch(()=>{})}});
+// opened again, already lit: the first touch anywhere starts it
+document.addEventListener('click',e=>{if(!heard&&lit&&!e.target.closest('#go'))sing(1.05)});
+
+// and the wick catching
 let ac;const wake=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}};
 function catchSound(v=1){if(!ac||ac.state!=='running')return;const t=ac.currentTime,n=ac.createBuffer(1,ac.sampleRate*1.1,ac.sampleRate),b=n.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=(Math.random()*2-1)*(Math.random()<.004?2.4:1);
   const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=n;f.type='bandpass';f.Q.value=.7;f.frequency.setValueAtTime(3600,t);f.frequency.exponentialRampToValueAtTime(420,t+.75);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.17*v,t+.03);g.gain.exponentialRampToValueAtTime(.05*v,t+.22);g.gain.exponentialRampToValueAtTime(.0001,t+1.05);s.connect(f).connect(g).connect(ac.destination);s.start(t)}
@@ -144,14 +154,15 @@ const pair=$('#pair'),colour=()=>{pair.classList.add('col');setTimeout(()=>pair.
 const remember=()=>{try{localStorage.setItem('ej-lit-3','1')}catch{}};
 function tie(){if(!JOINED)return;const e=$('#join');if(calm){e.classList.add('done');return}const b=box(e),j=prepare('#join',.0125,[b.x+b.w*TIE[0],b.y+b.h*TIE[1]],0,11),t0=performance.now();
   (function go(now){prick(j,now-t0);if(now-t0<j.end+80)requestAnimationFrame(go);else finish(j)})(t0)}
-function settle(){lit=true;R=reach();light();body.classList.remove('wait');body.classList.add('lit');['eric','amp','jojo','pair','mead','sky'].forEach(i=>$('#'+i).classList.add('done'));colour();spin(0);setTimeout(tie,900)}
-async function kindle(){if(lit)return;lit=true;light();if(calm){[...jobs].forEach(finish);settle();remember();return}
+function settle(){lit=true;named();R=reach();light();body.classList.remove('wait');body.classList.add('lit');['eric','amp','jojo','pair','mead','sky'].forEach(i=>$('#'+i).classList.add('done'));colour();spin(0);setTimeout(tie,900)}
+async function kindle(){if(lit)return;lit=true;named();light();if(calm){[...jobs].forEach(finish);settle();remember();return}
   await fall(950);catchSound();body.classList.add('lit');body.classList.remove('wait');flare=1;$('#are').style.transitionDelay='1.5s';spin(2600,1500);
   const t0=performance.now(),goal=reach(),mine=[...jobs],end=Math.max(...mine.map(j=>j.end));
   (function go(now){const t=now-t0,u=Math.min(1,t/3400);R=goal*(1-(1-u)**2.4);light();for(const j of mine)prick(j,t);
     if(t<end+80||u<1)requestAnimationFrame(go);else{mine.forEach(finish);setTimeout(colour,120);setTimeout(tie,700);remember()}})(t0)}
 let busy=false;async function again(){if(calm||busy)return;busy=true;await fall(850);catchSound(.7);flare=1.6;busy=false}
-$('#go').onclick=()=>{wake();lit?again():kindle()};
+$('#go').onclick=()=>{wake();if(!lit){sing(calm?1.05:0);kindle()}else if(playing())hush();else{sing(calm?1.05:0);again()}};
+const named=()=>$('#go').setAttribute('aria-label','Play the music again, or quiet it');
 
 // page two is pricked out from the thread downwards the first time it comes into view
 let read=false;function open2(){if(read||!lit)return;read=true;const c=$('#card');if(calm){c.classList.add('done');body.classList.add('read','sealed');before();return}
